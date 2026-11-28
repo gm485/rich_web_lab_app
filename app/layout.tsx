@@ -5,8 +5,8 @@ import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Welcome to the app",
-  description: "Explore the app and manage your account.",
+  title: "LapTrack | Laptop inventory management",
+  description: "Manage laptop products, specifications, prices, and stock in one place.",
 };
 
 export default function RootLayout({

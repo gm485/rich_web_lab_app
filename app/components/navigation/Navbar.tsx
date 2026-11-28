@@ -23,7 +23,7 @@ export default function Navbar() {
     <header className="siteHeader">
       <div className="siteHeaderInner">
         <Link className="siteBrand" href="/" onClick={() => setMenuOpen(false)}>
-          Demo<span>App</span>
+          Lap<span>Track</span>
         </Link>
 
         <button

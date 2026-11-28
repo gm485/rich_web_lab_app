@@ -9,7 +9,7 @@ export default function Home() {
       </p>
 
       <div className="card">
-        <h2>Search</h2>
+        <h2>search</h2>
         <p>Welcome to the app.</p>
       </div>
     </section>

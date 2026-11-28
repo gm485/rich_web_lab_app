@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="74" y1="42" x2="850" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1F5FA"/>
+      <stop offset="1" stop-color="#D7E2F0"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="310" y1="170" x2="635" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#273E61"/>
+      <stop offset="1" stop-color="#11233C"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="180" y1="403" x2="704" y2="501" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F9FBFD"/>
+      <stop offset="1" stop-color="#AEBBCB"/>
+    </linearGradient>
+    <filter id="shadow" x="100" y="120" width="710" height="470" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="900" height="640" rx="12" fill="url(#bg)"/>
+  <circle cx="710" cy="132" r="84" fill="#C2D4EA" fill-opacity=".55"/>
+  <circle cx="166" cy="492" r="116" fill="#D7E5F3"/>
+  <ellipse cx="451" cy="509" rx="306" ry="41" fill="#263B57" fill-opacity=".2" filter="url(#shadow)"/>
+  <g>
+    <rect x="287" y="144" width="368" height="282" rx="18" fill="#26374E"/>
+    <rect x="301" y="158" width="340" height="251" rx="9" fill="url(#screen)"/>
+    <circle cx="471" cy="151" r="3" fill="#A9B8CA"/>
+    <rect x="324" y="184" width="294" height="34" rx="8" fill="#F5F8FC" fill-opacity=".12"/>
+    <circle cx="344" cy="201" r="5" fill="#7EB3F3"/>
+    <rect x="358" y="197" width="84" height="7" rx="3.5" fill="#DCE8F6" fill-opacity=".83"/>
+    <rect x="561" y="195" width="39" height="11" rx="5.5" fill="#89D6B0" fill-opacity=".85"/>
+    <rect x="324" y="235" width="137" height="148" rx="9" fill="#F4F7FB"/>
+    <rect x="338" y="249" width="109" height="68" rx="6" fill="#DBE8F5"/>
+    <rect x="357" y="261" width="71" height="42" rx="4" fill="#7188A6"/>
+    <path d="m365 294 18-17 12 10 12-14 14 21h-56Z" fill="#DCE6F0"/>
+    <rect x="340" y="328" width="73" height="7" rx="3.5" fill="#27384D"/>
+    <rect x="340" y="343" width="94" height="6" rx="3" fill="#94A2B3"/>
+    <rect x="340" y="358" width="64" height="6" rx="3" fill="#94A2B3"/>
+    <rect x="473" y="235" width="145" height="68" rx="8" fill="#F4F7FB" fill-opacity=".12"/>
+    <text x="488" y="256" fill="#C2D5EA" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1">IN STOCK</text>
+    <text x="488" y="285" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700">24</text>
+    <path d="M554 284c11-19 20-8 29-24 8-14 13-3 20-15" stroke="#83D7AD" stroke-width="3" stroke-linecap="round"/>
+    <rect x="473" y="314" width="145" height="69" rx="8" fill="#F4F7FB" fill-opacity=".12"/>
+    <text x="488" y="336" fill="#C2D5EA" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1">LAPTOP MODELS</text>
+    <text x="488" y="366" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="23" font-weight="700">128</text>
+    <path d="M253 426h436l44 55c3 4 0 10-6 10H212c-6 0-9-6-6-10l47-55Z" fill="url(#metal)" stroke="#7C8CA0" stroke-width="3"/>
+    <path d="M287 439h368l26 34H257l30-34Z" fill="#DCE3EA"/>
+    <g stroke="#9EACBA" stroke-width="2">
+      <path d="M293 447h355m-366 9h377m-387 9h398"/>
+      <path d="M329 441v31m39-31v31m39-31v31m39-31v31m39-31v31m39-31v31m39-31v31m39-31v31"/>
+    </g>
+    <path d="m420 476 12-17h76l12 17h-100Z" fill="#C7D1DC" stroke="#9EACBA" stroke-width="2"/>
+    <path d="M423 491h94" stroke="#8594A6" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="91" y="199" width="145" height="91" rx="12" fill="#FFFFFF" stroke="#D3DDE8" stroke-width="2"/>
+    <circle cx="115" cy="224" r="9" fill="#DCE8F5"/>
+    <rect x="132" y="219" width="77" height="7" rx="3.5" fill="#61758E"/>
+    <rect x="108" y="247" width="107" height="6" rx="3" fill="#C0CBD7"/>
+    <rect x="108" y="263" width="79" height="6" rx="3" fill="#C0CBD7"/>
+    <rect x="694" y="320" width="126" height="103" rx="12" fill="#FFFFFF" stroke="#D3DDE8" stroke-width="2"/>
+    <rect x="710" y="337" width="91" height="8" rx="4" fill="#61758E"/>
+    <circle cx="722" cy="370" r="7" fill="#73C89B"/>
+    <rect x="738" y="367" width="61" height="6" rx="3" fill="#AAB7C6"/>
+    <circle cx="722" cy="393" r="7" fill="#EABF68"/>
+    <rect x="738" y="390" width="46" height="6" rx="3" fill="#AAB7C6"/>
+  </g>
+</svg>
