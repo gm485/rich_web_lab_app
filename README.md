@@ -1,59 +1,90 @@
-# Rich Web Applications - Labs
+# LapTrack
 
-This is the sample Next.js app with a basic web app UI.
+LapTrack is a laptop product management app built with Next.js. It includes a laptop inventory home page, product management pages, Clerk authentication, PocketBase persistence, and a Redis cache for the home page content.
 
-## Run the app
-
-### Requirements
+## Requirements
 
 - Node.js and npm
-- A terminal opened in the project directory
+- A PocketBase instance
+- Clerk credentials
+- A Redis database for the home page cache (hosted Redis is supported; Docker can run Redis locally)
 
-### Install dependencies
+## Setup
 
-From the project root, run:
+Install dependencies:
 
 ```bash
-npm i
+npm install
 ```
 
-### Start the development server
+Create `.env.local` from `.env.example` if you do not already have one, then add the credentials for Clerk, PocketBase, Redis, and Bunny Storage as needed. Keep `.env.local` private and do not commit it.
 
-Run:
+Start PocketBase from the project root in one terminal:
+
+```bash
+./pocketbase serve
+```
+
+PocketBase serves locally on port 8090 and applies pending migrations when it starts. The home page migration creates and seeds the `HomeContent` collection.
+
+Start Next.js in another terminal:
 
 ```bash
 npm run dev
 ```
 
-Open the local address printed in the terminal. By default, the app is available at [http://localhost:3000](http://localhost:3000). If that port is already in use, Next.js will select another port and print its address.
+Open [http://localhost:3001](http://localhost:3001).
 
-To stop the development server, press `Ctrl+C` in the terminal where it is running.
+## Redis home page cache
 
-### Other project commands
+The home page content is stored in PocketBase as the durable source. The server caches a JSON copy in Redis under `homepage:content:v1` for five minutes.
+
+For hosted Redis, set `REDIS_HOST`, `REDIS_PORT`, `REDIS_USERNAME`, `REDIS_PASSWORD`, and `REDIS_TLS` in `.env.local` using the connection details from your provider. The password must stay server-side. Set `REDIS_TLS=true` if your provider requires TLS. Restart Next.js after changing environment variables.
+
+The page displays its cache status:
+
+- `MISS`: content was loaded from PocketBase and cached in Redis.
+- `HIT`: content was read from Redis.
+- `BYPASS`: Redis is not configured or is unavailable; the page loaded from PocketBase.
+
+For a local Redis fallback, set `REDIS_URL=redis://localhost:6379` and run:
+
+```bash
+docker compose up -d redis
+```
+
+Stop the local Redis service with `docker compose down`. More cache details and commands are in [docs/home-content-cache.md](./docs/home-content-cache.md).
+
+## Main pages
+
+- `/` — Laptop inventory overview and Redis cache status
+- `/products-test` — Product listing and management
+- `/products-test/[id]` — Product details and editing
+- `/dashboard` — Account dashboard
+- `/search` — Search page
+- `/profile` — Profile page
+- `/about` — Project information
+- `/recipe` — Recipe form
+- `/sign-in` and `/sign-up` — Clerk authentication
+- `/linus` — About Linus Torvalds
+
+## Commands
 
 ```bash
 npm run lint   # Check the code with ESLint
+npm test       # Run Jest tests (the app must already be running on port 3001)
 npm run build  # Build the app for production
-npm start      # Start the production build (run npm run build first)
+npm start      # Start the production build
 ```
 
-### Main pages
+## Project documents
 
-- `/` — Home
-- `/search` — Search
-- `/profile` — Profile
-- `/linus` — About Linus Torvalds
+- [Developer guide](./developer.md)
+- [Home page cache setup](./docs/home-content-cache.md)
+- [Product server action notes](./docs/create-product-with-server-action.md)
+- Lab reports and PDFs are in [`docs/`](./docs).
 
-## Lab Reports and Submissions
-submissions and pdfs located in [`/docs`](./docs) directory
-
-|Task 1: 29/9/2026| [`task1.pdf`](./docs/task1.pdf) Initial setup and codespace developement
-
-<<<<<<< HEAD
-|Task 2: 07/10/2026| [`task2.pdf`](./docs/task2.pdf) CDN setup and local public file management.
-
--- To-do: encapsulate all variables pointing to outside sources for project
-=======
-
-|Task 2: 02/9/2026| [`task1.pdf`](./docs/task1.pdf) CDN setup and request testing 
->>>>>>> aad418a (lab 1)
+| Lab report | File | Topic |
+| --- | --- | --- |
+| Task 1 | [task1.pdf](./docs/task1.pdf) | Initial setup and Codespace development |
+| Task 2 | [task2.pdf](./docs/task2.pdf) | CDN setup and local public file management |

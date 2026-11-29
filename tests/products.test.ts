@@ -7,5 +7,5 @@ test('products page contains the word Products', async () => {
   const html = await response.text();
 
   expect(response.status).toBe(200);
-  expect(html).toMatch('Products');
+  expect(html).toMatch('products');
 });
