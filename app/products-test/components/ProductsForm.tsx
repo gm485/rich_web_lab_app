@@ -62,6 +62,8 @@ export default function ProductsForm({
 
   useEffect(() => {
     if (!selectedImage) {
+      // This clears derived UI state when react-hook-form resets the selected file.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setImagePreviewUrl(null)
       return
     }

@@ -1,12 +1,12 @@
 
 import { NextRequest, NextResponse } from "next/server";
 
-import { db, authenticate} from "@/lib/database";
+import { authenticate } from "@/lib/database";
 
 
 export async function POST(request: NextRequest) {
   try {
-    await authenticate();
+    const db = await authenticate();
     const { searchParams} = new URL(request.url);
      // Extract the variables
     const name = searchParams.get("name");
@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
 
     }
    
-    const product = await db.collection("products").create({
+    const product = await db.collection("Products").create({
       name,
       description,
       price: price,

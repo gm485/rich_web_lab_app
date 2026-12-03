@@ -15,7 +15,7 @@ const redisClient = redisHost && redisPassword && Number.isInteger(redisPort)
       socket: {
         host: redisHost,
         port: redisPort,
-        tls: process.env.REDIS_TLS === "true",
+        ...(process.env.REDIS_TLS === "true" ? { tls: true as const } : {}),
       },
     })
   : redisUrl
