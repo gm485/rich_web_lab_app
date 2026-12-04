@@ -60,13 +60,8 @@ Stop the local Redis service with `docker compose down`. More cache details and 
 - `/` — Laptop inventory overview and Redis cache status
 - `/products-test` — Product listing and management
 - `/products-test/[id]` — Product details and editing
-- `/dashboard` — Account dashboard
-- `/search` — Search page
-- `/profile` — Profile page
-- `/about` — Project information
-- `/recipe` — Recipe form
+- `/admin` — Product brand charts
 - `/sign-in` and `/sign-up` — Clerk authentication
-- `/linus` — About Linus Torvalds
 
 ## Commands
 

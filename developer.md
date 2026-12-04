@@ -105,13 +105,8 @@ npm run build
 - `/` — Laptop inventory landing page
 - `/products-test` — Product listing and management
 - `/products-test/[id]` — Product details and editing
-- `/dashboard` — Account dashboard
-- `/search` — Search page
-- `/profile` — Profile page
-- `/about` — Project information
-- `/recipe` — Recipe form
+- `/admin` — Product brand charts
 - `/sign-in` and `/sign-up` — Clerk authentication
-- `/linus` — About Linus Torvalds
 
 ## TODO
 

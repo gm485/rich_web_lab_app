@@ -13,7 +13,11 @@ jest.doMock("next/image", () => {
   const React = jest.requireActual<typeof import("react")>("react");
   return {
     __esModule: true,
-    default: (props: React.ComponentProps<"img">) => React.createElement("img", props),
+    default: (props: React.ComponentProps<"img"> & { unoptimized?: boolean }) => {
+      const { unoptimized, ...imageProps } = props;
+      void unoptimized;
+      return React.createElement("img", imageProps);
+    },
   };
 });
 

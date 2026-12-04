@@ -8,11 +8,8 @@ import { Menu, X } from "lucide-react";
 
 const pages = [
   { href: "/", label: "Home" },
-  { href: "/dashboard", label: "Dashboard" },
   { href: "/products-test", label: "Products" },
-  { href: "/search", label: "Search" },
-  { href: "/about", label: "About" },
-  { href: "/linus", label: "Linus" },
+  { href: "/admin", label: "Admin" },
 ];
 
 export default function Navbar() {
@@ -53,14 +50,6 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <Link
-              href="/profile"
-              className={pathname.startsWith("/profile") ? "siteNavLink active" : "siteNavLink"}
-              aria-current={pathname.startsWith("/profile") ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              Profile
-            </Link>
           </nav>
 
           <div className="siteAccountArea" aria-label="Account">
