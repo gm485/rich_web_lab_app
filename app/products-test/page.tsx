@@ -19,13 +19,13 @@ export default async function ProductsTest() {
                             <p>No products yet.</p>
                         </section>
                     </li>
-                ) : products.map(({ id, Name, description, price }) => (
+                ) : products.map(({ id, brand, model, description, price }) => (
                     <li className="productsListItem" key={id}>
                         <Card className="productCard">
                             <CardContent>
                                 <Link className="productDetailsLink" href={`/products-test/${id}`}>
                                     <div className="productDetails">
-                                        <h2>{Name}</h2>
+                                        <h2>{brand} {model}</h2>
                                         <p>{description}</p>
                                         <p>€ {price}</p>
                                         <span className="productOpenHint">View product details →</span>
@@ -34,7 +34,7 @@ export default async function ProductsTest() {
                                 <div className="productItemActions">
                                     <ProductDeleteForm
                                         id={id}
-                                        name={Name}
+                                        name={`${brand} ${model}`}
                                         deleteProductAction={deleteProduct}
                                     />
                                 </div>

@@ -40,7 +40,8 @@ export default function ProductsForm({
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
     defaultValues: {
-      name: "",
+      brand: "",
+      model: "",
       description: "",
       price: "",
       image: null as File | null,
@@ -76,7 +77,8 @@ export default function ProductsForm({
 
   async function onSubmit(values: ProductFormValues) {
     const formData = new FormData();
-    formData.set("name", values.name);
+    formData.set("brand", values.brand);
+    formData.set("model", values.model);
     formData.set("description", values.description);
     formData.set("price", values.price);
     if (values.image) formData.set("image", values.image);
@@ -95,30 +97,47 @@ export default function ProductsForm({
     <Card className="w-full sm:max-w-md">
       <CardHeader>
         <CardDescription>
-          Show your new recipe to the world.
+          Add a laptop to the product catalogue.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form-rhf-demo" onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
             <Controller
-              name="name"
+              name="brand"
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-rhf-demo-title">
-                    Product Title
+                  <FieldLabel htmlFor="form-rhf-demo-brand">
+                    Brand
                   </FieldLabel>
                   <Input
                     {...field}
-                    id="form-rhf-demo-title"
+                    id="form-rhf-demo-brand"
                     aria-invalid={fieldState.invalid}
-                    placeholder="macbook"
+                    placeholder="Dell"
                     autoComplete="off"
                   />
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
+                </Field>
+              )}
+            />
+            <Controller
+              name="model"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="form-rhf-demo-model">Model</FieldLabel>
+                  <Input
+                    {...field}
+                    id="form-rhf-demo-model"
+                    aria-invalid={fieldState.invalid}
+                    placeholder="XPS 13"
+                    autoComplete="off"
+                  />
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                 </Field>
               )}
             />

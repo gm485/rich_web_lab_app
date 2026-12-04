@@ -17,7 +17,7 @@ export default async function ProductDetailsPage({
       <ProductsBackLink href="/products-test">Back to products</ProductsBackLink>
       <article className="productDetailCard">
         <p className="eyebrow">PRODUCT DETAILS</p>
-        <h1>{product.Name}</h1>
+        <h1>{product.brand} {product.model}</h1>
         <p className="productDetailDescription">{product.description}</p>
         <dl className="productDetailFacts">
           <div>
@@ -42,7 +42,7 @@ export default async function ProductDetailsPage({
           </Link>
           <ProductDeleteForm
             id={product.id}
-            name={product.Name}
+            name={`${product.brand} ${product.model}`}
             deleteProductAction={deleteProduct}
             redirectAfterDelete="/products-test"
           />

@@ -1,6 +1,7 @@
 export interface getProduct {
     id: string;
-    name: string;
+    brand: string;
+    model: string;
     description: string;
     price: number;
 }

@@ -9,14 +9,16 @@ import { Input } from "@/components/ui/input";
 
 export default function ProductEditForm({
   id,
-  name,
+  brand,
+  model,
   description,
   price,
   editProductAction,
   returnTo,
 }: {
   id: string;
-  name: string;
+  brand: string;
+  model: string;
   description: string;
   price: number;
   editProductAction: (formData: FormData) => Promise<void>;
@@ -45,8 +47,12 @@ export default function ProductEditForm({
       <input type="hidden" name="id" value={id} />
       <FieldGroup className="mx-auto w-full max-w-md gap-6">
         <Field>
-          <FieldLabel htmlFor="product-name">Name</FieldLabel>
-          <Input id="product-name" name="name" defaultValue={name} required />
+          <FieldLabel htmlFor="product-brand">Brand</FieldLabel>
+          <Input id="product-brand" name="brand" defaultValue={brand} required />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="product-model">Model</FieldLabel>
+          <Input id="product-model" name="model" defaultValue={model} required />
         </Field>
         <Field>
           <FieldLabel htmlFor="product-description">Description</FieldLabel>

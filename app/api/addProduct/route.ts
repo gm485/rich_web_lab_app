@@ -15,19 +15,21 @@ export async function POST(request: NextRequest) {
     }
 
     const data = body as Record<string, unknown>;
-    const name = typeof data.name === "string" ? data.name.trim() : "";
+    const brand = typeof data.brand === "string" ? data.brand.trim() : "";
+    const model = typeof data.model === "string" ? data.model.trim() : "";
     const description = typeof data.description === "string" ? data.description.trim() : "";
     const price = typeof data.price === "number" ? data.price : Number(data.price);
-    if (!name || !description || !Number.isFinite(price) || price < 0) {
+    if (!brand || !model || !description || !Number.isFinite(price) || price < 0) {
       return NextResponse.json(
-        { error: "Name, description, and a valid non-negative price are required" },
+        { error: "Brand, model, description, and a valid non-negative price are required" },
         { status: 400 },
       );
     }
 
     const db = await authenticate();
     const product = await db.collection("Products").create({
-      Name: name,
+      brand,
+      model,
       description,
       price,
       clerkUserId: userId,

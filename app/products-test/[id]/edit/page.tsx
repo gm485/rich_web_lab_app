@@ -24,13 +24,14 @@ export default async function EditProductPage({
       <Card className="mx-auto w-full max-w-2xl">
         <CardHeader>
           <p className="eyebrow">EDIT PRODUCT</p>
-          <CardTitle className="text-2xl font-bold">{product.Name}</CardTitle>
+          <CardTitle className="text-2xl font-bold">{product.brand} {product.model}</CardTitle>
           <CardDescription>Update the product details below.</CardDescription>
         </CardHeader>
         <CardContent>
           <ProductEditForm
             id={product.id}
-            name={product.Name}
+            brand={product.brand}
+            model={product.model}
             description={product.description}
             price={product.price}
             editProductAction={editProduct}

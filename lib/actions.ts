@@ -1,4 +1,4 @@
-import {authenticate} from '@/lib/database'
+import {authenticate} from './database'
 import { auth } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
 import { notFound, redirect } from 'next/navigation';
@@ -6,6 +6,13 @@ import { ClientResponseError } from 'pocketbase';
 import { randomUUID } from "node:crypto";
 import { deleteBunnyFile, uploadBunnyFile } from "@/lib/bunny-storage";
 import { productSchema } from "@/lib/validations/product";
+import {
+  createProductRecord,
+  deleteProductRecord,
+  findProduct,
+  listProducts,
+  updateProductRecord,
+} from "@/lib/product-operations";
 
 export async function createPost(formData: FormData) {
 
@@ -39,9 +46,7 @@ export async function getProducts(){
 
   const db = await authenticate();
 
-  return db.collection('Products').getFullList({
-    sort: '-created',
-  });
+  return listProducts(db);
 }
 
 export async function getProduct(id: string) {
@@ -52,7 +57,7 @@ export async function getProduct(id: string) {
   const db = await authenticate();
 
   try {
-    return await db.collection('Products').getOne(id);
+    return await findProduct(db, id);
   } catch (error) {
     if (error instanceof ClientResponseError && error.status === 404) notFound();
     throw error;
@@ -80,7 +85,8 @@ export async function createProduct(formData: FormData) {
   }
 
   const parsed = productSchema.safeParse({
-    name: formData.get("name"),
+    brand: formData.get("brand"),
+    model: formData.get("model"),
     description: formData.get("description"),
     price: formData.get("price"),
     image: submittedImage,
@@ -90,7 +96,7 @@ export async function createProduct(formData: FormData) {
     throw new Error(parsed.error.issues[0]?.message ?? "Invalid product details");
   }
 
-  const { name, description, price, image } = parsed.data;
+  const { brand, model, description, price, image } = parsed.data;
   const extensionByType: Record<string, string> = {
     "image/jpeg": "jpg",
     "image/png": "png",
@@ -106,11 +112,11 @@ export async function createProduct(formData: FormData) {
     }
 
     const db = await authenticate();
-    await db.collection("Products").create({
-      Name: name,
+    await createProductRecord(db, userId, {
+      brand,
+      model,
       description,
       price: Number(price),
-      clerkUserId: userId,
       imageUrl,
     });
   } catch (error) {
@@ -134,13 +140,7 @@ export async function deleteProduct(formData: FormData) {
   if (!id) throw new Error("Product ID is required.");
 
   const db = await authenticate();
-  const product = await db.collection("Products").getOne(id);
-
-  if (product.clerkUserId !== userId) {
-    throw new Error("You are not allowed to delete this product.");
-  }
-
-  await db.collection("Products").delete(id);
+  await deleteProductRecord(db, userId, id);
   revalidatePath("/products-test");
   revalidatePath(`/products-test/${id}`);
 }
@@ -152,22 +152,18 @@ export async function editProduct(formData: FormData) {
 
   const idValue = formData.get("id");
   const id = typeof idValue === "string" ? idValue.trim() : "";
-  const name = String(formData.get("name") ?? "").trim();
+  const brand = String(formData.get("brand") ?? "").trim();
+  const model = String(formData.get("model") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
   const priceValue = String(formData.get("price") ?? "").trim();
   const price = Number(priceValue);
 
-  if (!id || !name || !description || !priceValue || !Number.isFinite(price) || price < 0) {
-    throw new Error("Enter a product ID, name, description, and valid non-negative price");
+  if (!id || !brand || !model || !description || !priceValue || !Number.isFinite(price) || price < 0) {
+    throw new Error("Enter a product ID, brand, model, description, and valid non-negative price");
   }
 
   const db = await authenticate();
-  const product = await db.collection("Products").getOne(id);
-  if (product.clerkUserId !== userId) {
-    throw new Error("You are not allowed to edit this product.");
-  }
-
-  await db.collection("Products").update(id, { Name: name, description, price });
+  await updateProductRecord(db, userId, id, { brand, model, description, price });
   revalidatePath("/products-test");
   revalidatePath(`/products-test/${id}`);
 }

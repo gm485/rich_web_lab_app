@@ -1,7 +1,8 @@
 import { z } from "zod"
 
 export const productSchema = z.object({
-  name: z.string().trim().min(1, "Enter a product name"),
+  brand: z.string().trim().min(1, "Enter a brand"),
+  model: z.string().trim().min(1, "Enter a model"),
   description: z
     .string()
     .trim()
