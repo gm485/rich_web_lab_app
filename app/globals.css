@@ -52,6 +52,50 @@ body {
   padding: 24px 0;
 }
 
+.adminPage {
+  max-width: 1180px;
+}
+
+.adminCharts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.adminChartCard {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e6e8eb;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(24, 32, 48, 0.045);
+}
+
+.adminChartHeading h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.adminChartHeading p,
+.adminChartCaption {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.adminChartPlot {
+  width: 100%;
+  height: 300px;
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .adminCharts {
+    grid-template-columns: 1fr;
+  }
+}
+
 .content > :not(.page) {
   width: 100%;
   max-width: 1100px;
