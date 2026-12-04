@@ -8,9 +8,13 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
-import ProductsForm from "./components/ProductsForm";
 import ProductsBackLink from "./components/ProductsBackLink";
+
+const ProductsForm = dynamic(() => import("./components/ProductsForm"), {
+  loading: () => <p role="status">Loading product form…</p>,
+});
 
 const ProductsViewContext = createContext<((isEmpty: boolean) => void) | null>(null);
 
