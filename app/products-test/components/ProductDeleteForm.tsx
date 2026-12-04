@@ -11,11 +11,13 @@ export default function ProductDeleteForm({
   name,
   deleteProductAction,
   redirectAfterDelete,
+  prominent = false,
 }: {
   id: string;
   name: string;
   deleteProductAction: (formData: FormData) => Promise<void>;
   redirectAfterDelete?: string;
+  prominent?: boolean;
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -42,13 +44,15 @@ export default function ProductDeleteForm({
       <input type="hidden" name="id" value={id} />
       <Button
         type="submit"
-        size="icon-lg"
+        size={prominent ? "lg" : "icon-lg"}
         variant="destructive"
+        className={prominent ? "productDeleteProminent" : undefined}
         aria-label={`Delete ${name}`}
         disabled={isPending}
         aria-busy={isPending}
       >
         <Trash aria-hidden="true" />
+        {prominent && "Delete product"}
       </Button>
     </form>
   );

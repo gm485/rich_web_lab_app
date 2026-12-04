@@ -34,6 +34,7 @@ export default async function EditProductPage({
             model={product.model}
             description={product.description}
             price={product.price}
+            imageUrl={product.imageUrl}
             editProductAction={editProduct}
             returnTo={productPage}
           />

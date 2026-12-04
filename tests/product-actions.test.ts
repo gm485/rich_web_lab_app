@@ -84,6 +84,45 @@ describe("product database operations", () => {
       model: "ThinkPad X1 Carbon",
       description: "Updated description",
       price: 1800,
+      clerkUserId: "user-1",
+    });
+  });
+
+  test("lets the signed-in user claim and update an unowned starter product", async () => {
+    collection.getOne.mockResolvedValue({ ...productRecord, clerkUserId: "" });
+
+    await updateProductRecord(db, "user-1", productRecord.id, {
+      brand: "Dell",
+      model: "XPS 13",
+      description: "Updated starter laptop",
+      price: 1500,
+    });
+
+    expect(collection.update).toHaveBeenCalledWith(productRecord.id, {
+      brand: "Dell",
+      model: "XPS 13",
+      description: "Updated starter laptop",
+      price: 1500,
+      clerkUserId: "user-1",
+    });
+  });
+
+  test("saves a replacement product image URL when updating", async () => {
+    await updateProductRecord(db, "user-1", productRecord.id, {
+      brand: "Dell",
+      model: "XPS 13",
+      description: "13-inch laptop",
+      price: 1499,
+      imageUrl: "https://images.example.com/products/replacement.webp",
+    });
+
+    expect(collection.update).toHaveBeenCalledWith(productRecord.id, {
+      brand: "Dell",
+      model: "XPS 13",
+      description: "13-inch laptop",
+      price: 1499,
+      imageUrl: "https://images.example.com/products/replacement.webp",
+      clerkUserId: "user-1",
     });
   });
 
@@ -115,5 +154,12 @@ describe("product database operations", () => {
       "not allowed to delete",
     );
     expect(collection.delete).not.toHaveBeenCalled();
+  });
+
+  test("allows deleting an unowned starter product", async () => {
+    collection.getOne.mockResolvedValue({ ...productRecord, clerkUserId: "" });
+
+    await expect(deleteProductRecord(db, "user-1", productRecord.id)).resolves.toBe(true);
+    expect(collection.delete).toHaveBeenCalledWith(productRecord.id);
   });
 });

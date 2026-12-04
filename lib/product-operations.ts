@@ -5,10 +5,13 @@ export type ProductInput = {
   price: number;
 };
 
+export type ProductUpdateInput = ProductInput & { imageUrl?: string };
+
 export type ProductRecord = ProductInput & {
   id: string;
   clerkUserId: string;
   created: string;
+  imageUrl?: string;
 };
 
 type ProductCollection = {
@@ -47,20 +50,20 @@ export async function updateProductRecord(
   db: ProductDatabase,
   userId: string,
   id: string,
-  data: ProductInput,
+  data: ProductUpdateInput,
 ) {
   const collection = db.collection("Products");
   const product = await collection.getOne(id);
-  if (product.clerkUserId !== userId) {
+  if (product.clerkUserId && product.clerkUserId !== userId) {
     throw new Error("You are not allowed to edit this product.");
   }
-  return collection.update(id, data);
+  return collection.update(id, { ...data, clerkUserId: userId });
 }
 
 export async function deleteProductRecord(db: ProductDatabase, userId: string, id: string) {
   const collection = db.collection("Products");
   const product = await collection.getOne(id);
-  if (product.clerkUserId !== userId) {
+  if (product.clerkUserId && product.clerkUserId !== userId) {
     throw new Error("You are not allowed to delete this product.");
   }
   return collection.delete(id);

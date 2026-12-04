@@ -14,6 +14,30 @@ import {
   updateProductRecord,
 } from "@/lib/product-operations";
 
+function getOwnedBunnyProductPath(imageUrl: string | undefined) {
+  if (!imageUrl) return null;
+
+  try {
+    const image = new URL(imageUrl);
+    const configuredHost = process.env.BUNNY_PULL_ZONE_HOST
+      ?.replace(/^https?:\/\//, "")
+      .split("/")[0]
+      .split(":")[0];
+
+    if (
+      !configuredHost ||
+      image.hostname !== configuredHost ||
+      !image.pathname.startsWith("/products/")
+    ) {
+      return null;
+    }
+
+    return image.pathname;
+  } catch {
+    return null;
+  }
+}
+
 export async function createPost(formData: FormData) {
 
   'use server'
@@ -155,15 +179,68 @@ export async function editProduct(formData: FormData) {
   const brand = String(formData.get("brand") ?? "").trim();
   const model = String(formData.get("model") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
-  const priceValue = String(formData.get("price") ?? "").trim();
-  const price = Number(priceValue);
-
-  if (!id || !brand || !model || !description || !priceValue || !Number.isFinite(price) || price < 0) {
-    throw new Error("Enter a product ID, brand, model, description, and valid non-negative price");
+  const submittedImage = formData.get("image");
+  if (submittedImage !== null && !(submittedImage instanceof File)) {
+    throw new Error("Invalid image upload");
   }
 
+  if (!id) {
+    throw new Error("Product ID is required");
+  }
+
+  const parsed = productSchema.safeParse({
+    brand,
+    model,
+    description,
+    price: String(formData.get("price") ?? "").trim(),
+    image: submittedImage,
+  });
+
+  if (!parsed.success) {
+    throw new Error(parsed.error.issues[0]?.message ?? "Invalid product details");
+  }
+
+  const { price, image } = parsed.data;
+
   const db = await authenticate();
-  await updateProductRecord(db, userId, id, { brand, model, description, price });
+  const product = await db.collection("Products").getOne(id);
+  if (product.clerkUserId && product.clerkUserId !== userId) {
+    throw new Error("You are not allowed to edit this product.");
+  }
+
+  const extensionByType: Record<string, string> = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+  };
+  let newImagePath: string | null = null;
+  let newImageUrl: string | undefined;
+
+  try {
+    if (image) {
+      newImagePath = `/products/${userId}/${randomUUID()}.${extensionByType[image.type]}`;
+      newImageUrl = await uploadBunnyFile(image, newImagePath);
+    }
+
+    await updateProductRecord(db, userId, id, {
+      brand,
+      model,
+      description,
+      price: Number(price),
+      ...(newImageUrl ? { imageUrl: newImageUrl } : {}),
+    });
+  } catch (error) {
+    if (newImagePath) {
+      await deleteBunnyFile(newImagePath).catch(() => undefined);
+    }
+    throw error;
+  }
+
+  if (newImagePath) {
+    const oldImagePath = getOwnedBunnyProductPath(product.imageUrl);
+    if (oldImagePath) await deleteBunnyFile(oldImagePath).catch(() => undefined);
+  }
+
   revalidatePath("/products-test");
   revalidatePath(`/products-test/${id}`);
 }

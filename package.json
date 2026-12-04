@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test:bunny-storage": "node --env-file=.env.local scripts/test-bunny-storage.mjs",
     "test": "jest",
+    "test:integration": "node --env-file=.env.local ./node_modules/jest/bin/jest.js --runInBand tests/add-product-pocketbase.integration.test.ts",
     "test:watch": "jest --watch"
   },
   "dependencies": {

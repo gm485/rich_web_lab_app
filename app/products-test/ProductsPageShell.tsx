@@ -63,8 +63,8 @@ export default function ProductsPageShell({
             All products
           </ProductsBackLink>
           <Button
+            className="productsAddButton"
             type="button"
-            variant="outline"
             size="lg"
             aria-expanded={showCreateForm}
             onClick={() => setShowCreateForm((show) => !show)}
